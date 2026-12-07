@@ -13,6 +13,12 @@
 - **本地配置**：接口地址、API Key、模型名保存在本地 JSON 文件，修改后立即生效，无需重启
 - **高级参数默认折叠**：普通用户只看到最常用的输入项，进阶用户可展开
 
+## 界面预览
+
+![image-20261207162737595](D:\Study\Project\CanvasLab\PixForge\assets\image-20261207162737595.png)
+
+![image-20261207162815461](D:\Study\Project\CanvasLab\PixForge\assets\image-20261207162815461.png)
+
 ## 技术栈
 
 | 层 | 技术 |
