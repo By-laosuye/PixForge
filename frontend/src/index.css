@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ===== 白天模式（默认）：柔和浅色 + 青蓝紫点缀 ===== */
+    --background: 230 33% 97%;
+    --foreground: 232 30% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 232 30% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 30% 16%;
+    --primary: 243 75% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 24% 94%;
+    --secondary-foreground: 232 30% 24%;
+    --muted: 230 24% 95%;
+    --muted-foreground: 230 12% 47%;
+    --accent: 243 80% 96%;
+    --accent-foreground: 243 75% 42%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 230 22% 88%;
+    --input: 230 22% 88%;
+    --ring: 243 75% 58%;
+    --radius: 0.9rem;
+
+    /* 玻璃层用的语义色（白天：亮底 + 深色文字） */
+    --glass-border: 230 30% 90%;
+    --glass-bg: 0 0% 100%;
+    --overlay-bg: 230 33% 97%;
+    --img-ring: 230 30% 86%;
+  }
+
+  .dark {
+    /* ===== 黑夜模式：#0a0a0f 基调 ===== */
+    --background: 240 20% 5%;
+    --foreground: 210 20% 96%;
+    --card: 240 16% 9%;
+    --card-foreground: 210 20% 96%;
+    --popover: 240 16% 9%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 243 75% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 12% 15%;
+    --secondary-foreground: 210 20% 92%;
+    --muted: 240 12% 15%;
+    --muted-foreground: 240 8% 60%;
+    --accent: 240 12% 20%;
+    --accent-foreground: 210 20% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 12% 20%;
+    --input: 240 12% 20%;
+    --ring: 243 75% 62%;
+
+    /* 玻璃层用的语义色（黑夜：暗底 + 亮色文字） */
+    --glass-border: 240 12% 22%;
+    --glass-bg: 240 16% 9%;
+    --overlay-bg: 240 20% 5%;
+    --img-ring: 240 12% 30%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    /* 白天：明亮的青蓝紫晕染 */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 12% -8%, rgba(34, 211, 238, 0.16), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 92% 0%, rgba(139, 92, 246, 0.14), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 112%, rgba(99, 102, 241, 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    /* 黑夜：克制一点的晕染 */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 12% -8%, rgba(34, 211, 238, 0.08), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 92% 0%, rgba(139, 92, 246, 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 112%, rgba(99, 102, 241, 0.07), transparent 60%);
+  }
+}
+
+@layer components {
+  /* 玻璃拟态卡片 */
+  .glass-card {
+    @apply rounded-2xl border backdrop-blur-xl;
+    border-color: hsl(var(--glass-border));
+    background-color: hsl(var(--glass-bg) / 0.72);
+    box-shadow: 0 10px 40px -18px rgba(30, 41, 59, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .dark .glass-card {
+    background-color: hsl(var(--glass-bg) / 0.62);
+    box-shadow: 0 10px 40px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  }
+
+  /* 画布上的浮动工具条 / 徽章：跟随主题 */
+  .glass-float {
+    @apply border backdrop-blur-md;
+    border-color: hsl(var(--glass-border));
+    background-color: hsl(var(--glass-bg) / 0.8);
+    color: hsl(var(--foreground));
+    box-shadow: 0 6px 20px -8px rgba(30, 41, 59, 0.3);
+  }
+
+  .dark .glass-float {
+    background-color: rgba(10, 10, 16, 0.6);
+    box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
+  }
+
+  /* 渐变文字 */
+  .gradient-text {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  /* 渐变按钮 */
+  .btn-gradient {
+    @apply relative overflow-hidden text-white;
+    background: linear-gradient(135deg, #06b6d4 0%, #6366f1 50%, #a855f7 100%);
+    box-shadow: 0 8px 24px -10px rgba(99, 102, 241, 0.75);
+  }
+
+  .btn-gradient::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #c084fc 100%);
+  }
+
+  .btn-gradient:hover::after {
+    @apply opacity-100;
+  }
+
+  /* 细网格背景 */
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.7) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.7) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* 棋盘格（透明图片背景） */
+  .checkerboard {
+    background-image:
+      linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+      linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+
+  .dark .checkerboard {
+    background-image:
+      linear-gradient(45deg, #1a1a24 25%, transparent 25%),
+      linear-gradient(-45deg, #1a1a24 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1a1a24 75%),
+      linear-gradient(-45deg, transparent 75%, #1a1a24 75%);
+  }
+
+  /* 加载蒙版：柔和的品牌色扫光 */
+  .loading-veil {
+    background:
+      radial-gradient(circle at 50% 45%, hsl(var(--primary) / 0.10), transparent 55%),
+      hsl(var(--overlay-bg) / 0.82);
+    backdrop-filter: blur(10px);
+  }
+
+  /* 流光进度条 */
+  .shimmer-bar {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.6s infinite;
+  }
+
+  .dark .shimmer-bar::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+  background-clip: content-box;
+}
+
+/* API Key 输入框：普通文本框配合样式遮蔽，避免触发浏览器密码管理器 */
+.secret-input {
+  -webkit-text-security: disc;
+}
+
+/* 输入框聚焦时的柔和光晕 */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
