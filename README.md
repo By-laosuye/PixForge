@@ -15,9 +15,9 @@
 
 ## 界面预览
 
-![image-20261207162737595](D:\Study\Project\CanvasLab\PixForge\assets\image-20261207162737595.png)
+![主界面 · 白天模式](assets/image-20261207162737595.png)
 
-![image-20261207162815461](D:\Study\Project\CanvasLab\PixForge\assets\image-20261207162815461.png)
+![主界面 · 黑夜模式](assets/image-20261207162815461.png)
 
 ## 技术栈
 
